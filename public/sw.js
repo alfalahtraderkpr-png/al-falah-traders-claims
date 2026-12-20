@@ -1,4 +1,4 @@
-const CACHE_NAME = 'al-falah-claims-v9';
+const CACHE_NAME = 'al-falah-claims-v10';
 const STATIC_ASSETS = [
   '/',
   '/manifest.json',
@@ -98,6 +98,27 @@ self.addEventListener('fetch', (event) => {
   ) {
     event.respondWith(
       fetch(event.request)
+        .then((response) => {
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
+  // For HTML navigation requests — NETWORK FIRST, cache only as offline fallback.
+  // Cache-first here kept phones stuck on the old app version after every deploy.
+  if (
+    event.request.mode === 'navigate' ||
+    url.pathname === '/' ||
+    url.pathname.endsWith('.html')
+  ) {
+    event.respondWith(
+      fetchWithTimeout(event.request, 8000)
         .then((response) => {
           if (response.ok) {
             const clone = response.clone();

@@ -455,7 +455,7 @@ export function Dashboard({ user, onNavigate, onNewClaim }: DashboardProps) {
       </div>
 
       {/* Recent claims + attention / top OBs */}
-      <div className="dash-grid" style={{ gridTemplateColumns: '1.8fr 1fr' }}>
+      <div className="dash-grid dg-split">
         <div className="card">
           <div className="card-h">
             <div className="card-t"><Clock className="ic sm" /> Recent Claims</div>

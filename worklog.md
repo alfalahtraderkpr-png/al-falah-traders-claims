@@ -237,3 +237,18 @@ Work Log:
 Stage Summary:
 - Mobile overflow 100% fixed aur production verified
 - Future: sw.js HTML caching strategy network-first banana chahiye
+
+---
+Task ID: 9
+Agent: Main Agent
+Task: sw.js HTML caching network-first — phones stuck on old version
+
+Work Log:
+- Root cause "nai hua set": sw.js mein HTML navigation requests cache-first branch se guzarti theen — deploy ke baad bhi phone purana cached HTML serve karta raha
+- Fix: navigation requests (request.mode === 'navigate') ab network-first with 8s timeout, cache sirf offline fallback; CACHE_NAME v9 → v10 (activate purani cache delete karta hai)
+- Commit 64c523b push → Vercel live (/sw.js = v10, navigate handler present)
+- Production 412px re-verify: docW=412, sticky pager deep-scroll par visible (33-236px), bulk bar left=0 right=412 exact
+
+Stage Summary:
+- Har deploy ab phones par turant nazar aayega — user ko cache clear karne ki zaroorat nahi
+- Offline mode abhi bhi kaam karta hai (network fail ho to cache fallback)

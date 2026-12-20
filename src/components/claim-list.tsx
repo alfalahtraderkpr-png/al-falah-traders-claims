@@ -1113,7 +1113,7 @@ export function ClaimList({ user, autoOpenForm, onAutoOpenHandled }: ClaimListPr
 
       {/* Floating Bulk Action Bar */}
       {isAdmin && selectedClaims.size > 0 && (
-        <div className="bottomnav" style={{ display: 'flex', position: 'fixed', zIndex: 70, padding: '10px 14px', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+        <div className="bottomnav" style={{ display: 'flex', position: 'fixed', left: 0, right: 0, bottom: 0, width: 'auto', zIndex: 70, padding: '10px 14px', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
           <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--af-primary)' }}>
             {selectedClaims.size} claim{selectedClaims.size > 1 ? 's' : ''} selected
           </span>

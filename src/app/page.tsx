@@ -41,6 +41,18 @@ export default function Home() {
           registration.waiting.postMessage({ type: 'SKIP_WAITING' });
         }
       }).catch(() => {});
+
+      // Naya service worker activate ho to page khud reload — purana cached
+      // version kabhi stick nahi hoga, har deploy turant nazar aayega.
+      // Sirf tab jab pehle se koi controller tha (update case), first-install par nahi.
+      if (navigator.serviceWorker.controller) {
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (refreshing) return;
+          refreshing = true;
+          window.location.reload();
+        });
+      }
     }
   }, []);
 

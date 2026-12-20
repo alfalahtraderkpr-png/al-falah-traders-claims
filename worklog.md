@@ -221,3 +221,19 @@ Work Log:
 
 Stage Summary:
 - Dashboard flow: Header → KPIs → Purani Claims → Charts → Recent Claims
+
+---
+Task ID: 8
+Agent: Main Agent
+Task: Mobile overflow — production deploy + dashboard 752px root cause fix
+
+Work Log:
+- Push 7829615 (tbl-foot sticky, bulk bar left:0/right:0, topbar chip compact)
+- SW cache stale HTML issue — SW unregister karke fresh state liya, deploy live confirm (dg-split CSS chunk mein)
+- Dashboard docSW 752 root cause: inline gridTemplateColumns override + grid 1fr min-width:auto (tables minWidth:620 shrink nahi hoti)
+- Fix: .dash-grid > *{min-width:0}, dashboard.tsx inline style → .dg-split class
+- Commit 5d68c09 → deploy → final verify 412px: har page docSW 412, sticky pager visible deep-scroll par, bulk bar viewport-wide sab buttons fit
+
+Stage Summary:
+- Mobile overflow 100% fixed aur production verified
+- Future: sw.js HTML caching strategy network-first banana chahiye
